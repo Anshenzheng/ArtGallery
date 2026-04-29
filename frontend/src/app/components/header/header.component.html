@@ -1,0 +1,44 @@
+<header class="header" [class.scrolled]="isScrolled">
+  <div class="header-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-text">一屿</span>
+      <span class="logo-sub">YIYU</span>
+    </a>
+
+    <nav class="nav desktop-nav">
+      <a 
+        *ngFor="let item of navItems" 
+        [routerLink]="item.path" 
+        class="nav-link"
+        [class.active]="isActive(item.path)"
+      >
+        {{ item.label }}
+      </a>
+      <a routerLink="/admin" class="nav-link admin-link" *ngIf="authService.isAuthenticated">
+        后台
+      </a>
+    </nav>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" [class.open]="isMenuOpen">
+    <nav class="nav mobile-nav">
+      <a 
+        *ngFor="let item of navItems" 
+        [routerLink]="item.path" 
+        class="nav-link"
+        [class.active]="isActive(item.path)"
+      >
+        {{ item.label }}
+      </a>
+      <a routerLink="/admin" class="nav-link admin-link" *ngIf="authService.isAuthenticated">
+        后台管理
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,45 @@
+<app-header></app-header>
+
+<main class="artworks-page">
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">作品</h1>
+      <p class="page-subtitle">探索艺术家的创作世界</p>
+    </div>
+  </section>
+
+  <section class="artworks-section section">
+    <div class="container">
+      <div class="filter-tabs" *ngIf="seriesList.length > 0">
+        <button 
+          class="filter-tab"
+          [class.active]="isSelected(null)"
+          (click)="selectSeries(null)"
+        >
+          全部
+        </button>
+        <button 
+          class="filter-tab"
+          *ngFor="let series of seriesList"
+          [class.active]="isSelected(series)"
+          (click)="selectSeries(series)"
+        >
+          {{ series.name }}
+        </button>
+      </div>
+
+      <div class="artworks-grid" *ngIf="filteredArtworks.length > 0">
+        <app-artwork-card 
+          *ngFor="let artwork of filteredArtworks" 
+          [artwork]="artwork"
+        ></app-artwork-card>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredArtworks.length === 0 && !isLoading">
+        <p>暂无作品</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

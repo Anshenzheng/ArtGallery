@@ -1,0 +1,25 @@
+<a 
+  [routerLink]="['/artworks', artwork.id]" 
+  class="artwork-card"
+  [class.large]="size === 'large'"
+>
+  <div class="card-image">
+    <img [src]="artwork.imageUrl" [alt]="artwork.title">
+    <div class="card-overlay">
+      <div class="overlay-content">
+        <span class="view-detail">查看详情</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-info">
+    <h3 class="card-title">{{ artwork.title }}</h3>
+    <p class="card-meta" *ngIf="artwork.year || artwork.medium">
+      <span *ngIf="artwork.year">{{ artwork.year }}</span>
+      <span *ngIf="artwork.year && artwork.medium"> · </span>
+      <span *ngIf="artwork.medium">{{ artwork.medium }}</span>
+    </p>
+    <p class="card-series" *ngIf="artwork.series">
+      {{ artwork.series.name }}
+    </p>
+  </div>
+</a>
