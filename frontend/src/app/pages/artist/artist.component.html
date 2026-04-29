@@ -1,0 +1,56 @@
+<app-header></app-header>
+
+<main class="artist-page">
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">艺术家</h1>
+      <p class="page-subtitle">了解艺术家的创作历程</p>
+    </div>
+  </section>
+
+  <section class="artist-section section" *ngIf="artists.length > 0">
+    <div class="container">
+      <div class="artist-profile" *ngFor="let artist of artists">
+        <div class="artist-image" *ngIf="artist.avatar">
+          <img [src]="artist.avatar" [alt]="artist.name">
+        </div>
+        
+        <div class="artist-content">
+          <h2 class="artist-name">{{ artist.name }}</h2>
+          
+          <div class="artist-bio" *ngIf="artist.bio">
+            <h3 class="section-subtitle">简介</h3>
+            <p class="bio-text">{{ artist.bio }}</p>
+          </div>
+
+          <div class="artist-info">
+            <div class="info-column" *ngIf="artist.experience">
+              <h3 class="section-subtitle">展览经历</h3>
+              <div class="info-content" [innerHTML]="formatText(artist.experience)"></div>
+            </div>
+
+            <div class="info-column" *ngIf="artist.education">
+              <h3 class="section-subtitle">教育背景</h3>
+              <div class="info-content" [innerHTML]="formatText(artist.education)"></div>
+            </div>
+
+            <div class="info-column" *ngIf="artist.awards">
+              <h3 class="section-subtitle">获奖荣誉</h3>
+              <div class="info-content" [innerHTML]="formatText(artist.awards)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="empty-section section" *ngIf="artists.length === 0 && !isLoading">
+    <div class="container">
+      <div class="empty-state">
+        <p>暂无艺术家信息</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

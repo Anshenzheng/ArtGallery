@@ -1,0 +1,14 @@
+<a [routerLink]="['/news', news.id]" class="news-card">
+  <div class="news-image" *ngIf="news.coverImage">
+    <img [src]="news.coverImage" [alt]="news.title">
+  </div>
+  <div class="news-content">
+    <div class="news-category">{{ getCategoryLabel(news.category) }}</div>
+    <h3 class="news-title">{{ news.title }}</h3>
+    <p class="news-summary" *ngIf="news.summary">{{ news.summary }}</p>
+    <div class="news-meta">
+      <span class="news-date" *ngIf="news.date">{{ news.date | date: 'yyyy年MM月dd日' }}</span>
+      <span class="news-location" *ngIf="news.location">{{ news.location }}</span>
+    </div>
+  </div>
+</a>

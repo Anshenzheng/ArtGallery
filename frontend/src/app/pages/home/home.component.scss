@@ -1,0 +1,144 @@
+.hero-section {
+  margin-bottom: 0;
+}
+
+.intro-section {
+  background-color: var(--light-gray);
+}
+
+.intro-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.intro-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 40px;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background-color: var(--accent-color);
+  }
+}
+
+.intro-text {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--secondary-color);
+  margin-bottom: 60px;
+}
+
+.intro-quote {
+  position: relative;
+  padding: 40px 60px;
+  background-color: var(--white);
+  border-radius: 4px;
+}
+
+.quote-mark {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 4rem;
+  color: var(--accent-color);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.quote-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+
+.quote-author {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  letter-spacing: 0.05em;
+}
+
+.featured-section {
+  background-color: var(--white);
+}
+
+.artworks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.news-section {
+  background-color: var(--light-gray);
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.view-more {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--secondary-color);
+}
+
+@media (max-width: 1200px) {
+  .artworks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-title {
+    font-size: 1.8rem;
+  }
+
+  .intro-text {
+    font-size: 0.95rem;
+  }
+
+  .intro-quote {
+    padding: 30px 40px;
+  }
+
+  .quote-text {
+    font-size: 1.1rem;
+  }
+
+  .artworks-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 50px 0;
+  }
+}

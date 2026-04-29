@@ -1,0 +1,68 @@
+<app-header></app-header>
+
+<main>
+  <section class="hero-section" *ngIf="carousels.length > 0">
+    <app-carousel [items]="carousels"></app-carousel>
+  </section>
+
+  <section class="intro-section section">
+    <div class="container">
+      <div class="intro-content">
+        <h2 class="intro-title">一屿 · 艺术空间</h2>
+        <p class="intro-text">
+          在这里，艺术与生活相遇，传统与当代对话。我们致力于呈现最具思想性的艺术作品，
+          为每一位艺术爱好者提供一个沉浸于美的空间。
+        </p>
+        <div class="intro-quote">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">艺术是一种使我们达到真实的假想。</p>
+          <span class="quote-author">— 巴勃罗·毕加索</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section section">
+    <div class="container">
+      <h2 class="section-title">精选作品</h2>
+      
+      <div class="artworks-grid" *ngIf="featuredArtworks.length > 0">
+        <app-artwork-card 
+          *ngFor="let artwork of featuredArtworks" 
+          [artwork]="artwork"
+        ></app-artwork-card>
+      </div>
+
+      <div class="view-more" *ngIf="featuredArtworks.length > 0">
+        <a routerLink="/artworks" class="btn btn-outline">查看全部作品</a>
+      </div>
+
+      <div class="empty-state" *ngIf="featuredArtworks.length === 0 && !isLoading">
+        <p>暂无精选作品</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section section">
+    <div class="container">
+      <h2 class="section-title">新闻动态</h2>
+      
+      <div class="news-grid" *ngIf="recentNews.length > 0">
+        <app-news-card 
+          *ngFor="let news of recentNews" 
+          [news]="news"
+        ></app-news-card>
+      </div>
+
+      <div class="view-more" *ngIf="recentNews.length > 0">
+        <a routerLink="/news" class="btn btn-outline">查看全部新闻</a>
+      </div>
+
+      <div class="empty-state" *ngIf="recentNews.length === 0 && !isLoading">
+        <p>暂无新闻动态</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

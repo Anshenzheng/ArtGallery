@@ -1,0 +1,61 @@
+<app-header></app-header>
+
+<main class="artwork-detail-page">
+  <button class="back-btn" (click)="goBack()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    返回作品列表
+  </button>
+
+  <div class="artwork-container" *ngIf="artwork">
+    <div class="artwork-image">
+      <img [src]="artwork.imageUrl" [alt]="artwork.title">
+    </div>
+
+    <div class="artwork-info">
+      <div class="info-header">
+        <span class="artwork-series" *ngIf="artwork.series">{{ artwork.series.name }}</span>
+        <h1 class="artwork-title">{{ artwork.title }}</h1>
+      </div>
+
+      <div class="artwork-meta">
+        <div class="meta-item" *ngIf="artwork.year">
+          <span class="meta-label">年份</span>
+          <span class="meta-value">{{ artwork.year }}</span>
+        </div>
+        <div class="meta-item" *ngIf="artwork.medium">
+          <span class="meta-label">材质</span>
+          <span class="meta-value">{{ artwork.medium }}</span>
+        </div>
+        <div class="meta-item" *ngIf="artwork.size">
+          <span class="meta-label">尺寸</span>
+          <span class="meta-value">{{ artwork.size }}</span>
+        </div>
+        <div class="meta-item" *ngIf="artwork.artist">
+          <span class="meta-label">艺术家</span>
+          <span class="meta-value">{{ artwork.artist.name }}</span>
+        </div>
+      </div>
+
+      <div class="artwork-description" *ngIf="artwork.description">
+        <h3 class="section-subtitle">作品描述</h3>
+        <p class="description-text">{{ artwork.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="related-section section" *ngIf="relatedArtworks.length > 0">
+    <div class="container">
+      <h2 class="section-title">相关作品</h2>
+      <div class="related-grid">
+        <app-artwork-card 
+          *ngFor="let artwork of relatedArtworks" 
+          [artwork]="artwork"
+        ></app-artwork-card>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,58 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-header">
+      <a routerLink="/" class="logo">
+        <span class="logo-text">一屿</span>
+        <span class="logo-sub">YIYU ART</span>
+      </a>
+      <h1 class="login-title">管理后台</h1>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label class="form-label">用户名</label>
+        <input 
+          type="text" 
+          formControlName="username" 
+          class="form-input"
+          placeholder="请输入用户名"
+          [class.error]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+        >
+        <div class="error-message" *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+          请输入用户名
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">密码</label>
+        <input 
+          type="password" 
+          formControlName="password" 
+          class="form-input"
+          placeholder="请输入密码"
+          [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        >
+        <div class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          请输入密码
+        </div>
+      </div>
+
+      <div class="error-alert" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <button type="submit" class="btn btn-primary login-btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">登录</span>
+        <span *ngIf="isLoading">登录中...</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <a routerLink="/" class="back-link">返回网站首页</a>
+    </div>
+
+    <div class="demo-info">
+      <p>演示账号: admin / admin123</p>
+    </div>
+  </div>
+</div>

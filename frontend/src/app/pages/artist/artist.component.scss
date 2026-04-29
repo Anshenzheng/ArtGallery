@@ -1,0 +1,147 @@
+.artist-page {
+  padding-top: 76px;
+}
+
+.page-header {
+  background-color: var(--light-gray);
+  padding: 80px 0;
+  text-align: center;
+}
+
+.page-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  letter-spacing: 0.05em;
+}
+
+.artist-section {
+  background-color: var(--white);
+}
+
+.artist-profile {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  margin-bottom: 80px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.artist-image {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+
+  img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+}
+
+.artist-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.artist-bio {
+  margin-bottom: 50px;
+}
+
+.bio-text {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--secondary-color);
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--accent-color);
+  display: inline-block;
+}
+
+.artist-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.info-column {
+  .info-content {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--secondary-color);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100px 0;
+  color: var(--secondary-color);
+}
+
+@media (max-width: 992px) {
+  .artist-profile {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .artist-image {
+    position: static;
+
+    img {
+      aspect-ratio: 16/9;
+      max-height: 400px;
+    }
+  }
+
+  .artist-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .artist-page {
+    padding-top: 68px;
+  }
+
+  .page-header {
+    padding: 60px 0;
+  }
+
+  .page-title {
+    font-size: 2.2rem;
+  }
+
+  .artist-name {
+    font-size: 2rem;
+  }
+
+  .artist-profile {
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+
+  .section {
+    padding: 50px 0;
+  }
+}

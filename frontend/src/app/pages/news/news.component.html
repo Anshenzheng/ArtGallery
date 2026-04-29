@@ -1,0 +1,38 @@
+<app-header></app-header>
+
+<main class="news-page">
+  <section class="page-header">
+    <div class="container">
+      <h1 class="page-title">新闻动态</h1>
+      <p class="page-subtitle">了解最新展览资讯与活动</p>
+    </div>
+  </section>
+
+  <section class="news-section section">
+    <div class="container">
+      <div class="filter-tabs">
+        <button 
+          class="filter-tab"
+          *ngFor="let cat of categories"
+          [class.active]="isSelected(cat.value)"
+          (click)="selectCategory(cat.value)"
+        >
+          {{ cat.label }}
+        </button>
+      </div>
+
+      <div class="news-grid" *ngIf="filteredNews.length > 0">
+        <app-news-card 
+          *ngFor="let news of filteredNews" 
+          [news]="news"
+        ></app-news-card>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredNews.length === 0 && !isLoading">
+        <p>暂无新闻动态</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

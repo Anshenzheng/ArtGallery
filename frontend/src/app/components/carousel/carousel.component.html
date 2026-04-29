@@ -1,0 +1,47 @@
+<div class="carousel" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+  <div class="carousel-slides">
+    <div 
+      class="carousel-slide" 
+      *ngFor="let item of items; let i = index"
+      [class.active]="i === currentIndex"
+      [class.prev]="i === (currentIndex - 1 + items.length) % items.length"
+    >
+      <div class="slide-image">
+        <img [src]="item.imageUrl" [alt]="item.title">
+      </div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <h2 class="slide-title">{{ item.title }}</h2>
+          <p class="slide-subtitle" *ngIf="item.subtitle">{{ item.subtitle }}</p>
+          <a 
+            [routerLink]="item.link || '/artworks'" 
+            class="btn btn-outline"
+            *ngIf="item.title"
+          >
+            了解更多
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-nav carousel-prev" (click)="prevSlide()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
+  <button class="carousel-nav carousel-next" (click)="nextSlide()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+
+  <div class="carousel-dots" *ngIf="items.length > 1">
+    <button 
+      class="carousel-dot" 
+      *ngFor="let item of items; let i = index"
+      [class.active]="i === currentIndex"
+      (click)="goToSlide(i)"
+    ></button>
+  </div>
+</div>
