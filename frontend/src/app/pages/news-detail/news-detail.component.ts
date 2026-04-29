@@ -1,8 +1,9 @@
 import { Component, OnInit, SecurityContext } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { HttpErrorResponse } from '@angular/common/http';
 import { NewsService } from '../../services/news.service';
-import { News, NewsCategoryLabel } from '../../models/news';
+import { News, NewsCategory, NewsCategoryLabel } from '../../models/news';
 
 @Component({
   selector: 'app-news-detail',
@@ -31,10 +32,10 @@ export class NewsDetailComponent implements OnInit {
     this.isLoading = true;
     
     this.newsService.getNews(id).subscribe({
-      next: (data) => {
+      next: (data: News) => {
         this.news = data;
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         console.error('Failed to load news', err);
         this.router.navigate(['/news']);
       },
@@ -44,9 +45,8 @@ export class NewsDetailComponent implements OnInit {
     });
   }
 
-  getCategoryLabel(category: string): string {
-    const cat = category as any;
-    return NewsCategoryLabel[cat] || category;
+  getCategoryLabel(category: NewsCategory): string {
+    return NewsCategoryLabel[category] || category;
   }
 
   formatText(text: string): SafeHtml {

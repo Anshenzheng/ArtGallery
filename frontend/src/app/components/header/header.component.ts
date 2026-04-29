@@ -12,6 +12,10 @@ export class HeaderComponent implements OnInit {
   isMenuOpen = false;
   currentRoute = '';
 
+  get isAuthenticated(): boolean {
+    return this.authService.isAuthenticated;
+  }
+
   navItems = [
     { path: '', label: '首页' },
     { path: 'artworks', label: '作品' },

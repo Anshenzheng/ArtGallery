@@ -14,7 +14,7 @@
       >
         {{ item.label }}
       </a>
-      <a routerLink="/admin" class="nav-link admin-link" *ngIf="authService.isAuthenticated">
+      <a routerLink="/admin" class="nav-link admin-link" *ngIf="isAuthenticated">
         后台
       </a>
     </nav>
@@ -36,7 +36,7 @@
       >
         {{ item.label }}
       </a>
-      <a routerLink="/admin" class="nav-link admin-link" *ngIf="authService.isAuthenticated">
+      <a routerLink="/admin" class="nav-link admin-link" *ngIf="isAuthenticated">
         后台管理
       </a>
     </nav>
