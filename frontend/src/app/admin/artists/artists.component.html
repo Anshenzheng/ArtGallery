@@ -1,0 +1,87 @@
+<div class="admin-artists">
+  <div class="page-header">
+    <h1 class="page-title">艺术家管理</h1>
+  </div>
+
+  <div class="admin-card" *ngIf="!isLoading">
+    <form [formGroup]="artistForm" (ngSubmit)="onSubmit()" class="add-form">
+      <h3 class="form-title">{{ isEdit ? '编辑艺术家' : '添加艺术家' }}</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">艺术家姓名 *</label>
+          <input type="text" formControlName="name" class="form-input" placeholder="请输入姓名">
+        </div>
+        <div class="form-group">
+          <label class="form-label">排序</label>
+          <input type="number" formControlName="sortOrder" class="form-input">
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">简介</label>
+          <textarea formControlName="bio" class="form-input form-textarea" placeholder="请输入艺术家简介"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">展览经历</label>
+          <textarea formControlName="experience" class="form-input form-textarea" placeholder="请输入展览经历"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">教育背景</label>
+          <textarea formControlName="education" class="form-input form-textarea" placeholder="请输入教育背景"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label class="form-label">获奖荣誉</label>
+          <textarea formControlName="awards" class="form-input form-textarea" placeholder="请输入获奖荣誉"></textarea>
+        </div>
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="active">
+            <span>启用</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">重置</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">{{ isEdit ? '保存' : '创建' }}</span>
+          <span *ngIf="isSubmitting">保存中...</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="artist-list" *ngIf="artists.length > 0">
+      <h3 class="list-title">已有艺术家</h3>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>排序</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let artist of artists">
+            <td>{{ artist.name }}</td>
+            <td>{{ artist.sortOrder }}</td>
+            <td>
+              <span class="badge" [class.active]="artist.active">
+                {{ artist.active ? '启用' : '禁用' }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="action-btn edit" (click)="editArtist(artist)">编辑</button>
+                <button class="action-btn delete" (click)="deleteArtist(artist.id)">删除</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="artists.length === 0">
+      <p>暂无艺术家</p>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">加载中...</div>
+</div>
